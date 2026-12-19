@@ -1,4 +1,4 @@
-// static/app_v2.js - Unified Material Master Control Engine
+// static/app.js - Unified Material Master Control Engine
 
 // Global CSRF token storage
 let csrfToken = null;
@@ -97,6 +97,9 @@ document.addEventListener('DOMContentLoaded', function () {
         try {
             const response = await fetch('/me');
             const user = await response.json();
+            if (user.csrf_token) {
+                csrfToken = user.csrf_token;
+            }
             const canViewAdmin = !user.auth_enabled || (user.authenticated && user.role === 'administrator');
             adminTabButton.hidden = !canViewAdmin;
             if (!canViewAdmin && document.getElementById('tab-admin')?.classList.contains('active')) {

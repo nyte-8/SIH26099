@@ -53,6 +53,8 @@ def _current_username() -> str:
 def _required_role(path: str, method: str):
     if path in {'/login', '/logout', '/me', '/'}:
         return None
+    if path == '/api/v1/load-sample-dataset':
+        return 'operator'
     if path.startswith('/migration') or path.startswith('/admin-categories') or path.startswith('/admin-materials'):
         return 'administrator'
     if path == '/process':
@@ -118,6 +120,7 @@ def current_user():
     return jsonify({
         **user,
         'auth_enabled': AUTH_ENABLED,
+        'csrf_token': session.get('csrf_token') if user.get('authenticated') else None,
     }), 200
 
 
